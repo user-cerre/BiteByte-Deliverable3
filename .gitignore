@@ -1,0 +1,26 @@
+# Dafny binaries and transpiled code
+*.dll
+*.exe
+*.pdb
+*-cs/
+*-py/
+*-js/
+*-java/
+*-go/
+*-rust/
+
+# Verification temporary files and cache
+*.Boogie
+*.bpl
+*.smt2
+.dafny/
+
+# Personal local VS Code configuration
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
