@@ -1,6 +1,6 @@
 include "types.dfy"
 
-abstract module IngredientSubstitution {
+module IngredientSubstitution {
   import opened BiteByteTypes
 
   method SubstituteIngredient(
@@ -39,4 +39,16 @@ abstract module IngredientSubstitution {
       replacement,
       updatedRecipe.ingredients[replacement]
     )
+  {
+    var updatedIngredients := recipe.ingredients - {ingredient};
+    updatedIngredients := updatedIngredients[
+      replacement := recipe.ingredients[ingredient]
+    ];
+    updatedRecipe := Recipe(
+      recipe.name,
+      recipe.preparationTime,
+      updatedIngredients,
+      recipe.requiredAppliances
+    );
+  }
 }
