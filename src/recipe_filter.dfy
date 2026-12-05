@@ -1,9 +1,9 @@
 include "types.dfy"
 
-abstract module RecipeFilter {
+module RecipeFilter {
   import opened BiteByteTypes
 
-  ghost predicate MeetsFilterCriteria(
+  predicate MeetsFilterCriteria(
     recipe: Recipe,
     maximumPreparationTime: nat,
     availableAppliances: set<Appliance>
@@ -13,33 +13,28 @@ abstract module RecipeFilter {
     recipe.requiredAppliances <= availableAppliances
   }
 
-  ghost predicate IsFilteredSequence(
+  ghost function FilteredSequence(
     recipes: seq<Recipe>,
-    filtered: seq<Recipe>,
     maximumPreparationTime: nat,
     availableAppliances: set<Appliance>
-  )
+  ): seq<Recipe>
     decreases |recipes|
   {
     if |recipes| == 0 then
-      |filtered| == 0
+      []
     else if MeetsFilterCriteria(
-      recipes[0],
+      recipes[|recipes| - 1],
       maximumPreparationTime,
       availableAppliances
     ) then
-      |filtered| > 0 &&
-      filtered[0] == recipes[0] &&
-      IsFilteredSequence(
-        recipes[1..],
-        filtered[1..],
+      FilteredSequence(
+        recipes[..(|recipes| - 1)],
         maximumPreparationTime,
         availableAppliances
-      )
+      ) + [recipes[|recipes| - 1]]
     else
-      IsFilteredSequence(
-        recipes[1..],
-        filtered,
+      FilteredSequence(
+        recipes[..(|recipes| - 1)],
         maximumPreparationTime,
         availableAppliances
       )
@@ -50,10 +45,41 @@ abstract module RecipeFilter {
     maximumPreparationTime: nat,
     availableAppliances: set<Appliance>
   ) returns (filtered: seq<Recipe>)
-    ensures IsFilteredSequence(
+    ensures filtered == FilteredSequence(
       recipes,
-      filtered,
       maximumPreparationTime,
       availableAppliances
     )
+  {
+    filtered := [];
+    var index: nat := 0;
+
+    while index < |recipes|
+      invariant index <= |recipes|
+      invariant filtered == FilteredSequence(
+        recipes[..index],
+        maximumPreparationTime,
+        availableAppliances
+      )
+      decreases |recipes| - index
+    {
+      assert recipes[..(index + 1)] ==
+        recipes[..index] + [recipes[index]];
+      if MeetsFilterCriteria(
+        recipes[index],
+        maximumPreparationTime,
+        availableAppliances
+      ) {
+        filtered := filtered + [recipes[index]];
+      }
+      assert filtered == FilteredSequence(
+        recipes[..(index + 1)],
+        maximumPreparationTime,
+        availableAppliances
+      );
+      index := index + 1;
+    }
+    assert index == |recipes|;
+    assert recipes[..index] == recipes;
+  }
 }
