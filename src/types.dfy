@@ -12,7 +12,7 @@ module BiteByteTypes {
   type Pantry = map<Ingredient, nat>
   type SubstitutionRules = map<Ingredient, set<Ingredient>>
 
-  ghost predicate HasEnough(
+  predicate HasEnough(
     pantry: Pantry,
     ingredient: Ingredient,
     quantity: nat
