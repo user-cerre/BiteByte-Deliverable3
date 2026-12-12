@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-BiteByte is a mobile app concept for university students and other busy home cooks. The user tells the app which ingredients they have, how much time they have and which appliances they can use, and BiteByte proposes one or two recipes they can actually cook, with plain-language steps and substitutes for missing ingredients.
+BiteByte is a mobile app concept for university students and other busy home cooks. The user tells the app which ingredients they have, how much time they have and which appliances they can use, and BiteByte proposes one or two recipes they can actually cook, with plain-language step-by-step instructions and alternatives for missing ingredients.
 
 The project was developed for *Requirements & Specification* (MEI) / *Methods: deciding what to Build* (MSE), 2026, at the Department of Informatics Engineering (DEI), University of Coimbra.
 
