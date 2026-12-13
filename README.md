@@ -23,11 +23,13 @@ We chose formal verification for these features because a wrong result in either
 │   ├── recipe_filter.dfy
 │   ├── recipe_options.dfy
 │   └── ingredient_sub.dfy
-├── report/
 ├── .github/
 │   └── copilot-instructions.md
+├── .mailmap
 ├── .gitignore
 ├── LICENSE
+├── report/
+│   └── Milestone 3.pdf
 └── README.md
 ```
 
@@ -37,8 +39,9 @@ We chose formal verification for these features because a wrong result in either
 | `src/recipe_filter.dfy` | Module `RecipeFilter`. The predicate `MeetsFilterCriteria` defines when a recipe fits the user's maximum preparation time and available appliances. The ghost function `FilteredSequence` is the specification of the expected result, and the method `FilterRecipes` is the verified iterative implementation, proved equal to that specification by its loop invariants. |
 | `src/recipe_options.dfy` | Module `RecipeOptions`. The predicate `CanCookWithPantry` states that the pantry holds every ingredient of a recipe in sufficient quantity, and `IsViable` combines it with `MeetsFilterCriteria`. The method `SelectOptions` returns at most `MaxOptions` (2) viable recipes taken from the candidates, and guarantees that no viable recipe is left out when fewer than two are returned. |
 | `src/ingredient_sub.dfy` | Module `IngredientSubstitution`. The method `SubstituteIngredient` replaces one ingredient of a recipe with an approved replacement. Its preconditions state when a substitution is allowed, and its postconditions state exactly what changes in the recipe and what stays the same. |
-| `report/` | Folder for the Deliverable 3 report (PDF). |
+| `report/Milestone 3.pdf` | Deliverable 3 report. |
 | `.github/copilot-instructions.md` | Rules given to the AI coding assistant: Dafny 4 syntax, design-by-contract, no `assume false` or `{:verify false}`, and verification after every change. |
+| `.mailmap` | Maps alternate contributor names and email addresses to their canonical identities for Git history and contributor statistics. Keep this file in the repository root, where Git expects it by default. |
 | `.gitignore` | Excludes Dafny build outputs, verifier temporary files and local editor/OS files. |
 | `LICENSE` | MIT License. |
 
@@ -75,7 +78,7 @@ If the verifier reports an error, it names the file, the line and the clause tha
 
 ## Documentation
 
-The full Deliverable 3 report is in the `report/` folder. It explains why these two features were chosen, presents the Dafny specification and implementation, translates each formal clause back into the requirement it encodes, and reflects on the use of AI and on the formal approach.
+The full Deliverable 3 report is [`report/Milestone 3.pdf`](report/Milestone%203.pdf). It explains why these features were chosen, presents the Dafny specification and implementation, translates each formal clause back into the requirement it encodes, and reflects on the use of AI and on the formal approach.
 
 ## Authors
 
